@@ -1,0 +1,30 @@
+{
+  "required_fields": [
+    "company_name",
+    "license_no",
+    "legal_rep",
+    "beneficial_owner",
+    "contract_no"
+  ],
+  "conditional_fields": [
+    {
+      "field": "overseas_funding_proof",
+      "required_if": {
+        "is_overseas": true
+      }
+    }
+  ],
+  "field_labels": {
+    "company_name": "公司名称",
+    "license_no": "营业执照号",
+    "legal_rep": "法定代表人",
+    "beneficial_owner": "受益所有人",
+    "contract_no": "业务合同编号",
+    "is_overseas": "是否境外客户",
+    "overseas_funding_proof": "境外资金来源证明"
+  },
+  "source": "policies.md",
+  "generated_by": "DeepSeek",
+  "note": "依据'客户准入政策'，新客户必须提交营业执照、法定代表人身份证明、受益所有人信息、业务合同，因此对应license_no、legal_rep、beneficial_owner、contract_no为必填，company_name作为客户基本标识也必填；依据'境外客户准入政策'，境外客户需额外提供境外资金来源证明，因此当is_overseas=true时overseas_funding_proof为条件必填。政策提到的'法定代表人身份证明'未在可用字段中，建议后续补充字段（如legal_rep_id_card），已在note中说明。",
+  "reviewed": true
+}
